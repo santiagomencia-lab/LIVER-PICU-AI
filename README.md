@@ -11,9 +11,10 @@ Modelo de aprendizaje automático explicable para predecir la **estancia prolong
 
 | Archivo | Descripción |
 |---|---|
-| `TFM LIVER-PICU AI memoria revisada.docx` | Memoria del TFM |
-| `notebook_TFM_LIVER-PICU_AI.ipynb` | Cuaderno con todo el análisis ejecutado y sus resultados: limpieza, análisis exploratorio, modelos (LASSO, Random Forest, XGBoost), validación, calibración, curva de decisión y explicabilidad SHAP |
+| `TFM LIVER-PICU AI memoria revisada.docx` | Memoria del TFM (el código completo está en su Anexo D) |
 | `generar_cohorte_sintetica.py` | Simulador que genera la cohorte sintética |
+| `analisis_tfm.py` | Análisis completo: limpieza, análisis exploratorio, modelos (LASSO, Random Forest, XGBoost), validación, calibración, curva de decisión, validación externa sintética, curva de aprendizaje y explicabilidad SHAP |
+| `notebook_TFM_LIVER-PICU_AI (1).ipynb` | El mismo análisis en formato cuaderno, con los resultados y las figuras ya ejecutados |
 | `Cohorte sintetica TxHepático pediatr_n90.xlsx` | Cohorte sintética de 90 episodios: episodios, series horarias de UCIP de 0 a 48 h, laboratorio, Doppler, resultados y diccionario de variables |
 | `LIVER-PICU_AI_defensa_TFM.pptx` | Presentación de la defensa en vídeo |
 
@@ -24,13 +25,16 @@ Modelo de aprendizaje automático explicable para predecir la **estancia prolong
 - Parámetros basados en la literatura (serie de La Paz; Siddiqui 2023; Zhang 2026).
 - Incluye problemas de calidad introducidos a propósito (duplicados, datos faltantes, unidades mezcladas, artefactos) para la fase de limpieza.
 
-Para regenerar exactamente la misma cohorte:
+## Cómo reproducir los resultados
+
+En una misma carpeta:
 
 ```bash
-python generar_cohorte_sintetica.py 90 2026
+python generar_cohorte_sintetica.py 90 2026   # crea la cohorte sintética
+python analisis_tfm.py                         # análisis completo (unos 13-15 minutos)
 ```
 
-Requisitos: Python 3 con `numpy` y `pandas`. El análisis usa además `scikit-learn`, `xgboost`, `shap` y `matplotlib`.
+Requisitos: Python 3 con `numpy`, `pandas`, `scipy`, `scikit-learn`, `xgboost`, `shap`, `matplotlib` y `pillow`.
 
 ## Resultados principales (cohorte sintética)
 
